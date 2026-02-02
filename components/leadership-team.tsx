@@ -23,7 +23,7 @@ const teamMembers: TeamMember[] = [
     id: 1,
     name: "Muhammad Rafi' Aqila",
     position: "Chief Executive Officer",
-    description: "Visionary leader with 2+ years of experience in corporate governance and audit compliance. Specializes in transforming financial operations for growth-stage companies.",
+    description: "A results oriented student with proven experience in IT Project Management, risk assessment, and digital transformation across academic, consulting, and enterprise environments. Skilled in leading cross-functional teams, executing and evaluating technology projects, and implementing IT governance frameworks such as ISO 27001 and ISO 31000. Strong analytical thinking, excellent communication, and a proactive approach to problem solving.",
     experience: [
       "Project leader in 180 DC ITS that lead 5+ project analyst and 2+ projects",
       "Agile project management teaching assistant and grader",
@@ -63,8 +63,8 @@ const teamMembers: TeamMember[] = [
   {
     id: 3,
     name: "Andiar Rinanda Agastya",
-    position: "Head of Compliance & Risk",
-    description: "Regulatory compliance specialist with deep expertise in Indonesian and international standards. Ensures every client meets highest governance standards.",
+    position: "Chief Technology Officer",
+    description: "Final-year Information Systems student at ITS with professional experience as a Software Engineer and System Analyst at PT PLN Icon Plus. Combines strong technical proficiency in Web Development and AI with entrepreneurial leadership as a Founder (CEO & CTO) of funded startups. An Alibaba Cloud Certified Developer and Hiroshima University Scholarship Awardee, with a history of winning national competitions and securing research grants. Passionate about integrating cutting-edge technology with business efficiency.",
     experience: [
       "Former Compliance Officer at Central Bank",
       "Managed regulatory audits for financial institutions",
@@ -83,7 +83,7 @@ const teamMembers: TeamMember[] = [
   {
     id: 4,
     name: "Firas Danendra",
-    position: "Chief Technology Officer",
+    position: "Chief Finance Officer",
     description: "Digital innovation leader transforming audit practices through cutting-edge technology. Drives AI and automation initiatives for next-gen compliance.",
     experience: [
       "Built tech teams at 3 unicorn startups",
@@ -103,7 +103,7 @@ const teamMembers: TeamMember[] = [
   {
     id: 5,
     name: "Crystal",
-    position: "Director of Client Success",
+    position: "Chief Marketing Officer",
     description: "Client relations expert ensuring exceptional service delivery and long-term partnerships. Focuses on understanding unique needs of student startups.",
     experience: [
       "Built client success teams from scratch",

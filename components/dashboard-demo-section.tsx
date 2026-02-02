@@ -328,7 +328,7 @@ export function DashboardDemoSection() {
                   </div>
                 </div>
                 <a
-                  href="https://wa.me/628578122223?text=Hello%20RAC,%20I%20want%20a%20custom%20dashboard%20for%20my%20startup"
+                  href="https://wa.me/6285781222223?text=Hello%20RAC,%20I%20want%20a%20custom%20dashboard%20for%20my%20startup"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold text-white font-semibold hover:bg-amber-600 transition-colors"

@@ -155,7 +155,7 @@ function ResultScreen({ score, onReset }: { score: number; onReset: () => void }
         {/* Action buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
-            href={`https://wa.me/628578122223?text=${encodeURIComponent(waMessage)}`}
+            href={`https://wa.me/6285781222223?text=${encodeURIComponent(waMessage)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-gold to-amber-600 text-white font-semibold shadow-lg shadow-gold/30 hover:shadow-xl hover:scale-105 transition-all"

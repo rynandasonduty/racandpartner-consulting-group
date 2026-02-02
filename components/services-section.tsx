@@ -2,6 +2,8 @@
 
 import { ShieldCheck, BarChart3, Layout, CheckCircle2, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
+// Import SpotlightCard (Pastikan file ini sudah dibuat di components/ui/spotlight-card.tsx)
+import { SpotlightCard } from "@/components/ui/spotlight-card"
 
 const services = [
   {
@@ -36,26 +38,35 @@ const services = [
   },
 ]
 
-// Desktop Card - uses normal flow positioning
+// Desktop Card - uses normal flow positioning with Spotlight Effect & Reveal Animation
 function DesktopCard({ 
   service, 
   index,
+  isVisible
 }: { 
   service: typeof services[0]
   index: number
+  isVisible: boolean
 }) {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
     <div
-      className="relative h-full"
+      className={`relative h-full transition-all duration-1000 ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
+      }`}
+      style={{ transitionDelay: `${index * 200}ms` }} // Staggered delay per card
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className={`relative h-full flex flex-col rounded-2xl overflow-hidden transition-all duration-500 ${
+      <div className={`relative h-full flex flex-col rounded-2xl transition-all duration-500 ${
         isHovered ? 'shadow-2xl scale-[1.02] -translate-y-2' : 'shadow-xl'
       }`}>
-        <div className="relative flex flex-col flex-1 glass-card rounded-2xl overflow-hidden">
+        {/* Implementasi SpotlightCard sebagai wrapper konten utama */}
+        <SpotlightCard 
+          className="relative flex flex-col flex-1 glass-card rounded-2xl overflow-hidden border-none h-full"
+          spotlightColor="rgba(217, 119, 6, 0.15)" // Warna Gold halus
+        >
           {/* Animated gradient background */}
           <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-50 transition-opacity ${
             isHovered ? 'opacity-80' : ''
@@ -67,7 +78,7 @@ function DesktopCard({
           }`} />
           
           {/* Card Content */}
-          <div className="relative flex flex-col flex-1 p-8">
+          <div className="relative flex flex-col flex-1 p-8 z-10">
             {/* Icon with 3D effect */}
             <div className="mb-6 relative">
               <div className={`absolute inset-0 bg-gradient-to-br ${service.iconBg} rounded-2xl blur-xl opacity-50 transform translate-y-2 transition-all ${
@@ -111,11 +122,12 @@ function DesktopCard({
             </div>
 
             {/* CTA Button with hover effect */}
+            {/* Perbaikan Nomor WA: 12 digit (628578122223) */}
             <a
-              href={`https://wa.me/628578122223?text=${encodeURIComponent(service.waMessage)}`}
+              href={`https://wa.me/6285781222223?text=${encodeURIComponent(service.waMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/btn relative inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-8 py-4 text-base font-semibold text-white overflow-hidden transition-all hover:shadow-2xl"
+              className="group/btn relative inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-8 py-4 text-base font-semibold text-white overflow-hidden transition-all hover:shadow-2xl z-20"
             >
               <span className="absolute inset-0 bg-gradient-to-r from-gold to-amber-600 opacity-0 group-hover/btn:opacity-100 transition-opacity" />
               <span className="relative flex items-center gap-2">
@@ -126,15 +138,15 @@ function DesktopCard({
           </div>
 
           {/* Card number */}
-          <div className="absolute top-6 right-6 text-7xl font-bold text-navy/5 font-serif">
+          <div className="absolute top-6 right-6 text-7xl font-bold text-navy/5 font-serif pointer-events-none">
             {String(index + 1).padStart(2, "0")}
           </div>
           
-          {/* Hover border glow */}
+          {/* Hover border glow (Managed by SpotlightCard internally, but keeping this for extra gold tint) */}
           <div className={`absolute inset-0 rounded-2xl border-2 border-transparent transition-all pointer-events-none ${
             isHovered ? 'border-gold/30' : ''
           }`} />
-        </div>
+        </SpotlightCard>
       </div>
     </div>
   )
@@ -250,8 +262,9 @@ function MobileCard({
               </div>
 
               {/* CTA Button with hover effect */}
+              {/* Perbaikan Nomor WA: 12 digit (628578122223) */}
               <a
-                href={`https://wa.me/628578122223?text=${encodeURIComponent(service.waMessage)}`}
+                href={`https://wa.me/6285781222223?text=${encodeURIComponent(service.waMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group/btn relative inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-8 py-4 text-base font-semibold text-white overflow-hidden transition-all hover:shadow-2xl"
@@ -337,37 +350,44 @@ export function ServicesSection() {
   return (
     <section ref={sectionRef} id="services" className="py-20 lg:py-28 bg-background overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className={`text-center mb-16 transition-all duration-1000 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}>
-          <span className="inline-block text-sm font-semibold text-gold uppercase tracking-wider mb-3">
+        {/* Section Header dengan Smooth Reveal Animation */}
+        <div className="text-center mb-16">
+          <span className={`inline-block text-sm font-semibold text-gold uppercase tracking-wider mb-3 transition-all duration-700 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}>
             Our Services
           </span>
-          <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl lg:text-5xl font-serif text-balance">
+          <h2 className={`text-3xl font-bold tracking-tight text-navy sm:text-4xl lg:text-5xl font-serif text-balance transition-all duration-700 delay-100 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}>
             Integrated Solutions for Growth
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className={`mt-4 text-lg text-muted-foreground max-w-2xl mx-auto transition-all duration-700 delay-200 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}>
             Three service pillars specifically designed for the unique needs of 
             student startups in Indonesia.
           </p>
         </div>
 
-        {/* Desktop Grid View - Normal flow, no absolute positioning */}
-        <div className={`hidden lg:grid gap-8 lg:grid-cols-3 transition-all duration-1000 delay-200 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
-        }`}>
+        {/* Desktop Grid View - Spotlight & Reveal Animation Applied */}
+        <div className="hidden lg:grid gap-8 lg:grid-cols-3">
           {services.map((service, index) => (
-            <DesktopCard key={index} service={service} index={index} />
+            <DesktopCard 
+              key={index} 
+              service={service} 
+              index={index} 
+              isVisible={isVisible} // Pass state isVisible ke kartu
+            />
           ))}
         </div>
 
-        {/* Mobile/Tablet 3D Carousel */}
-        <div className="lg:hidden relative">
+        {/* Mobile/Tablet 3D Carousel - Reveal Animation Applied */}
+        <div className={`lg:hidden relative transition-all duration-1000 delay-300 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
+        }`}>
           <div 
-            className={`relative h-[600px] transition-all duration-1000 ${
-              isVisible ? 'opacity-100' : 'opacity-0'
-            }`}
+            className="relative h-[600px]"
             style={{ perspective: '1000px' }}
           >
             {services.map((service, index) => (

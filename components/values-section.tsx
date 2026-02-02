@@ -2,6 +2,8 @@
 
 import { Zap, GraduationCap, LineChart } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
+// Import SpotlightCard
+import { SpotlightCard } from "@/components/ui/spotlight-card"
 
 const values = [
   {
@@ -94,16 +96,19 @@ function ValueCard({ value, index, isVisible }: { value: typeof values[0]; index
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Card with glassmorphism */}
-      <div className={`relative rounded-2xl glass p-8 transition-all duration-300 ${
-        isHovered ? 'bg-white/15 scale-[1.02] shadow-2xl' : 'bg-white/5'
-      }`}>
-        {/* Hover glow effect */}
+      {/* Implementasi SpotlightCard */}
+      <SpotlightCard 
+        className={`relative rounded-2xl glass p-8 transition-all duration-300 border-none ${
+          isHovered ? 'bg-white/15 scale-[1.02] shadow-2xl' : 'bg-white/5'
+        }`}
+        spotlightColor="rgba(217, 119, 6, 0.25)" // Gold lebih terang untuk background gelap
+      >
+        {/* Hover glow effect (bawaan lama tetap disimpan untuk ekstra depth) */}
         <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br from-gold/20 to-transparent opacity-0 transition-opacity ${
           isHovered ? 'opacity-100' : ''
         }`} />
 
-        <div className="relative flex gap-5">
+        <div className="relative flex gap-5 z-10">
           {/* Icon with 3D depth */}
           <div className="shrink-0 relative perspective-1000">
             <div className={`absolute inset-0 bg-gold/30 rounded-xl blur-lg transition-all ${
@@ -151,7 +156,7 @@ function ValueCard({ value, index, isVisible }: { value: typeof values[0]; index
             </defs>
           </svg>
         </div>
-      </div>
+      </SpotlightCard>
     </div>
   )
 }
@@ -197,17 +202,25 @@ export function ValuesSection() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Section Header dengan Smooth Reveal Animation */}
         <div className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 text-sm font-semibold text-gold uppercase tracking-wider mb-3">
+          <span className={`inline-flex items-center gap-2 text-sm font-semibold text-gold uppercase tracking-wider mb-3 transition-all duration-700 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}>
             <span className="w-8 h-px bg-gold" />
             Our Methodology
             <span className="w-8 h-px bg-gold" />
           </span>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl font-serif text-balance">
+          
+          <h2 className={`text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl font-serif text-balance transition-all duration-700 delay-100 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}>
             Why RAC & Partners?
           </h2>
-          <p className="mt-4 text-lg text-white/70 max-w-2xl mx-auto">
+          
+          <p className={`mt-4 text-lg text-white/70 max-w-2xl mx-auto transition-all duration-700 delay-200 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}>
             We understand that student startups require a different approach. 
             Big 4 quality at student-friendly pricing.
           </p>
@@ -215,7 +228,9 @@ export function ValuesSection() {
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* 3D Animated Illustration */}
-          <div className="hidden lg:block order-2 lg:order-1">
+          <div className={`hidden lg:block order-2 lg:order-1 transition-all duration-1000 delay-300 ${
+            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
+          }`}>
             <Animated3DOrb />
           </div>
 
@@ -228,6 +243,7 @@ export function ValuesSection() {
         </div>
 
         {/* CTA */}
+        {/* Perbaikan Nomor WA: 12 digit (628578122223) */}
         <div className={`mt-16 text-center transition-all duration-1000 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`} style={{ transitionDelay: '0.6s' }}>

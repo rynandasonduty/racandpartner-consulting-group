@@ -7,12 +7,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 
+
 export function FaqSection() {
   return (
-    <section className="py-24 bg-slate-50">
+    <section className="py-24 bg-navy">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold font-serif text-navy mb-4">Frequently Asked Questions</h2>
+          <h2 className="text-3xl font-bold font-serif text-white mb-4">Frequently Asked Questions</h2>
           <p className="text-muted-foreground">Common questions about our services and process.</p>
         </div>
 
