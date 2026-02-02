@@ -28,6 +28,21 @@ const values = [
 ]
 
 function Animated3DOrb() {
+  // State untuk menyimpan posisi partikel agar konsisten setelah render
+  const [particles, setParticles] = useState<Array<{ top: string; left: string; duration: string; delay: string }>>([])
+
+  useEffect(() => {
+    // Generate posisi random hanya di client-side (setelah mount)
+    // Ini mencegah error hydration mismatch karena server & client tidak akan beda hasil
+    const newParticles = Array.from({ length: 8 }).map(() => ({
+      top: `${20 + Math.random() * 60}%`,
+      left: `${20 + Math.random() * 60}%`,
+      duration: `${3 + Math.random() * 2}s`,
+      delay: `${Math.random() * 2}s`,
+    }))
+    setParticles(newParticles)
+  }, [])
+
   return (
     <div className="relative w-80 h-80 mx-auto">
       {/* Central glowing orb */}
@@ -50,16 +65,16 @@ function Animated3DOrb() {
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2 h-2 rounded-full bg-white/60" />
       </div>
 
-      {/* Floating particles */}
-      {Array.from({ length: 8 }).map((_, i) => (
+      {/* Floating particles - Dirender dari state, bukan Math.random() langsung */}
+      {particles.map((particle, i) => (
         <div
           key={i}
           className="absolute w-1.5 h-1.5 rounded-full bg-gold/60"
           style={{
-            top: `${20 + Math.random() * 60}%`,
-            left: `${20 + Math.random() * 60}%`,
-            animation: `float ${3 + Math.random() * 2}s ease-in-out infinite`,
-            animationDelay: `${Math.random() * 2}s`,
+            top: particle.top,
+            left: particle.left,
+            animation: `float ${particle.duration} ease-in-out infinite`,
+            animationDelay: particle.delay,
           }}
         />
       ))}

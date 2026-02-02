@@ -71,16 +71,6 @@ export function LeadershipHero() {
           </a>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-        <div className="flex flex-col items-center gap-2">
-          <span className="text-xs text-muted-foreground uppercase tracking-widest">Scroll to explore</span>
-          <div className="w-6 h-10 rounded-full border-2 border-navy/30 dark:border-gold/30 flex items-start justify-center p-2">
-            <div className="w-1 h-2 bg-navy/50 dark:bg-gold/50 rounded-full animate-pulse" />
-          </div>
-        </div>
-      </div>
     </section>
   )
 }

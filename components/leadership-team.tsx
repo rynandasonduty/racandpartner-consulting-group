@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 import { Linkedin, Mail, Award, Briefcase, Users, ExternalLink } from "lucide-react"
+import { User } from "lucide-react"
 
 interface TeamMember {
   id: number
@@ -20,27 +21,28 @@ interface TeamMember {
 const teamMembers: TeamMember[] = [
   {
     id: 1,
-    name: "Dr. Rudi Hartanto",
-    position: "Founder & Chief Executive Officer",
-    description: "Visionary leader with 20+ years of experience in corporate governance and audit compliance. Specializes in transforming financial operations for growth-stage companies.",
+    name: "Muhammad Rafi' Aqila",
+    position: "Chief Executive Officer",
+    description: "Visionary leader with 2+ years of experience in corporate governance and audit compliance. Specializes in transforming financial operations for growth-stage companies.",
     experience: [
-      "Former Partner at Big Four Audit Firm",
-      "Led governance transformation for 50+ enterprises",
-      "Expert in ISO certifications and compliance frameworks"
+      "Project leader in 180 DC ITS that lead 5+ project analyst and 2+ projects",
+      "Agile project management teaching assistant and grader",
+      "Manager of Bayucaraka mechanical fixed wings division",
+      "Assessor of Business Case Competition in Information Systems department",
+      "Chief Financial Officer in Poppins"
     ],
     achievements: [
-      "Recognized as Top 50 Business Leaders 2023",
-      "Published 5 research papers on audit innovation",
-      "Mentor to 100+ startup founders"
+      "Develop integration of methods and worksheets for digital government in ministry",
+      "Develop service management integration for digital government in ministry"
     ],
     social: {
-      linkedin: "https://linkedin.com",
+      linkedin: "https://www.linkedin.com/in/muhammadrafiaqila/",
       email: "rudi@racpartners.com"
     }
   },
   {
     id: 2,
-    name: "Anastasia Chen",
+    name: "Yohana Magdalena",
     position: "Chief Operating Officer",
     description: "Operational excellence expert driving streamlined processes and digital transformation. 15+ years building scalable systems for high-growth organizations.",
     experience: [
@@ -60,7 +62,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     id: 3,
-    name: "Muhammad Rizki Pratama",
+    name: "Andiar Rinanda Agastya",
     position: "Head of Compliance & Risk",
     description: "Regulatory compliance specialist with deep expertise in Indonesian and international standards. Ensures every client meets highest governance standards.",
     experience: [
@@ -80,7 +82,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     id: 4,
-    name: "Sarah Williams",
+    name: "Firas Danendra",
     position: "Chief Technology Officer",
     description: "Digital innovation leader transforming audit practices through cutting-edge technology. Drives AI and automation initiatives for next-gen compliance.",
     experience: [
@@ -100,7 +102,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     id: 5,
-    name: "Budi Santoso",
+    name: "Crystal",
     position: "Director of Client Success",
     description: "Client relations expert ensuring exceptional service delivery and long-term partnerships. Focuses on understanding unique needs of student startups.",
     experience: [
@@ -174,11 +176,11 @@ function TeamCard({ member, isExpanded, onExpand, index }: TeamCardProps) {
 
         {/* Content */}
         <div className="relative p-8">
-          {/* Avatar circle with initials */}
+          {/* Avatar diganti Icon */}
           <div className="mb-6 relative w-fit">
-            <div className="absolute inset-0 bg-gradient-to-br from-gold to-amber-600 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-gold to-amber-600 flex items-center justify-center text-white font-bold text-2xl">
-              {member.name.split(' ').map(n => n[0]).join('')}
+            <div className="absolute inset-0 bg-gold/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 border border-slate-300 flex items-center justify-center text-navy group-hover:border-gold transition-colors">
+              <User className="w-8 h-8 text-navy/70 group-hover:text-gold transition-colors" />
             </div>
           </div>
 

@@ -8,7 +8,7 @@ import { useState } from "react"
 const socialLinks = [
   { icon: Linkedin, href: "#", label: "LinkedIn" },
   { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Mail, href: "mailto:contact@racpartners.com", label: "Email" },
+  { icon: Mail, href: "mailto:racandpartners@gmail.com", label: "Email" },
 ]
 
 const quickLinks = [
@@ -119,25 +119,25 @@ export function Footer() {
             <ul className="space-y-4">
               <li>
                 <a 
-                  href="mailto:contact@racpartners.com" 
+                  href="mailto:racandpartners@gmail.com" 
                   className="flex items-start gap-3 text-white/60 hover:text-gold transition-colors group"
                 >
                   <Mail className="h-5 w-5 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" strokeWidth={1.5} />
-                  <span>contact@racpartners.com</span>
+                  <span>racandpartners@gmail.com</span>
                 </a>
               </li>
               <li>
                 <a 
-                  href="tel:+628xxxxxxxx" 
+                  href="tel:+6285781222223" 
                   className="flex items-start gap-3 text-white/60 hover:text-gold transition-colors group"
                 >
                   <Phone className="h-5 w-5 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" strokeWidth={1.5} />
-                  <span>+62 8xx-xxxx-xxxx</span>
+                  <span>+62 857-8122-2223</span>
                 </a>
               </li>
               <li className="flex items-start gap-3 text-white/60">
                 <MapPin className="h-5 w-5 shrink-0 mt-0.5" strokeWidth={1.5} />
-                <span>Jakarta, Indonesia</span>
+                <span>Sukolilo, Surabaya, Indonesia</span>
               </li>
             </ul>
           </div>
@@ -150,9 +150,9 @@ export function Footer() {
               &copy; {new Date().getFullYear()} RAC & Partners. All rights reserved.
             </p>
             <div className="flex items-center gap-6 text-sm text-white/40">
-              <a href="#" className="hover:text-gold transition-colors">Privacy Policy</a>
+              <a href="/privacy-page" className="hover:text-gold transition-colors">Privacy Policy</a>
               <span className="w-1 h-1 rounded-full bg-white/20" />
-              <a href="#" className="hover:text-gold transition-colors">Terms of Service</a>
+              <a href="/terms" className="hover:text-gold transition-colors">Terms of Service</a>
             </div>
           </div>
         </div>

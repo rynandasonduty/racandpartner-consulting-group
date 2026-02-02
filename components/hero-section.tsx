@@ -277,52 +277,12 @@ export function HeroSection() {
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </a>
-              <Link
-                href="/quotes"
-                className="group inline-flex items-center justify-center gap-3 rounded-full glass-card px-6 py-4 text-base font-semibold text-navy transition-all hover:shadow-lg hover:scale-105 active:scale-95"
-              >
-                <span className="flex items-center justify-center w-10 h-10 rounded-full bg-gold/20 group-hover:bg-gold/30 transition-colors">
-                  <Play className="h-4 w-4 text-gold fill-gold" />
-                </span>
-                View Quotes
-              </Link>
-            </div>
-
-            {/* Stats */}
-            <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-8">
-              {[
-                { value: "50", suffix: "+", label: "Startups Assisted" },
-                { value: "100", suffix: "%", label: "Audit Compliance" },
-                { value: "3", suffix: "x", label: "Time Efficiency" },
-                { value: "24", suffix: "/7", label: "Team Support" },
-              ].map((stat, index) => (
-                <div 
-                  key={stat.label}
-                  className={`group transition-all duration-700 hover:scale-105 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
-                  style={{ transitionDelay: `${0.4 + index * 0.1}s` }}
-                >
-                  <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                  <div className="mt-1 text-sm text-muted-foreground group-hover:text-navy transition-colors">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
 
           {/* Right Illustration */}
           <div className="hidden lg:block">
             <HeroIllustration />
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
-        <div className="flex flex-col items-center gap-2 animate-bounce">
-          <span className="text-xs text-muted-foreground uppercase tracking-widest">Scroll to explore</span>
-          <div className="w-6 h-10 rounded-full border-2 border-navy/30 dark:border-gold/30 flex items-start justify-center p-2">
-            <div className="w-1 h-2 bg-navy/50 dark:bg-gold/50 rounded-full animate-pulse" />
           </div>
         </div>
       </div>
